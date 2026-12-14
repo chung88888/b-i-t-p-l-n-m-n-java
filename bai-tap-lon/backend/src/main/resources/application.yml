@@ -1,0 +1,35 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+spring:
+  application:
+    name: fitzone
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  datasource:
+    url: "${DB_URL:jdbc:mysql://127.0.0.1:3306/fitzone?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}"
+    username: ${DB_USER:fitzone}
+    password: ${DB_PASSWORD:}
+    hikari:
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    clean-disabled: true
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: false
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:}

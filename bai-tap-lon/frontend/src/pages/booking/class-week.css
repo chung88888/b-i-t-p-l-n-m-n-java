@@ -1,0 +1,67 @@
+.class-week-header,
+.class-week-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.class-week-header {
+  justify-content: space-between;
+  margin: 12px 0 16px;
+}
+
+.class-week-header h2 {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.class-week-day {
+  margin-bottom: 12px;
+  border: 1px solid #d9e2ef;
+  border-radius: 12px;
+}
+
+.class-week-day > h3 {
+  padding: 10px 14px;
+  background: #f4f7fb;
+  border-radius: 11px 11px 0 0;
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.class-week-day [aria-current="date"] {
+  color: var(--color-action);
+}
+
+.class-week-entry {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 1px solid #d9e2ef;
+  overflow-wrap: anywhere;
+}
+
+.class-week-entry h4 {
+  font-weight: 750;
+}
+
+.class-week-entry p {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.class-week-entry .class-week-time {
+  white-space: nowrap;
+  color: var(--color-action);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .class-week-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
